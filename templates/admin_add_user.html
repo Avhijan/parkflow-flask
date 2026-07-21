@@ -1,0 +1,26 @@
+{% extends 'layout_app.html' %}
+{% block title %}प्रयोगकर्ता थप्नुहोस्{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin_users') }}">← प्रयोगकर्ताहरूमा फर्कनुहोस्</a>
+<div class="topline"><div><h2>प्रयोगकर्ता खाता थप्नुहोस्</h2><p>नयाँ चालक, सञ्चालक वा प्रशासक खाता खोल्नुहोस्।</p></div></div>
+
+<div class="card" style="max-width:420px;">
+  <form method="post" action="{{ url_for('admin_add_user') }}">
+    <div class="field"><label>पूरा नाम</label><input name="name" required></div>
+    <div class="field"><label>इमेल</label><input name="email" type="email" required></div>
+    <div class="field"><label>भूमिका</label>
+      <select name="role">
+        <option value="driver">चालक</option>
+        <option value="operator">सञ्चालक</option>
+        <option value="admin">प्रशासक</option>
+      </select>
+    </div>
+    <div class="field"><label>पार्किंग स्थलको नाम (सञ्चालकका लागि मात्र)</label><input name="lotName" placeholder="जस्तै: बौद्ध पार्किंग"></div>
+    <div class="field"><label>अस्थायी पासवर्ड</label><input name="password" required value="changeme123"></div>
+    <div style="display:flex;gap:10px;">
+      <a class="btn btn-ghost" style="flex:1;" href="{{ url_for('admin_users') }}">रद्द गर्नुहोस्</a>
+      <button type="submit" class="btn btn-primary" style="flex:1;">खाता सिर्जना गर्नुहोस्</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

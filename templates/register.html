@@ -1,0 +1,25 @@
+{% extends 'layout_auth.html' %}
+{% block title %}दर्ता{% endblock %}
+{% block content %}
+<div class="role-tabs">
+  <a href="{{ url_for('login', role='driver') }}">चालक</a>
+  <a href="{{ url_for('login', role='operator') }}">सञ्चालक</a>
+  <a href="{{ url_for('login', role='admin') }}">प्रशासक</a>
+</div>
+<h2 style="font-size:24px;margin-bottom:4px;">खाता खोल्नुहोस्</h2>
+<p style="color:var(--text-dim);font-size:13px;margin-bottom:20px;">सिट खोजी र आरक्षणका लागि चालकको रूपमा दर्ता गर्नुहोस्।</p>
+
+<form method="post" action="{{ url_for('register') }}">
+  <div class="field"><label>पूरा नाम</label><input name="name" required placeholder="राम बहादुर थापा"></div>
+  <div class="field"><label>इमेल</label><input name="email" type="email" required placeholder="tapai@example.com"></div>
+  <div class="field"><label>फोन नम्बर</label><input name="phone" required placeholder="+९७७ ९८XXXXXXXX"></div>
+  <div class="row2">
+    <div class="field"><label>सवारी साधनको ब्रान्ड/मोडेल</label><input name="vehicleModel" required placeholder="टाटा नेक्सन"></div>
+    <div class="field"><label>नम्बर प्लेट</label><input name="plate" required placeholder="बा १ पा १२३४"></div>
+  </div>
+  <div class="field"><label>पासवर्ड</label><input name="password" type="password" required placeholder="पासवर्ड बनाउनुहोस्"></div>
+  <button class="btn btn-primary" type="submit">दर्ता गर्नुहोस्</button>
+</form>
+
+<div class="switch-line">पहिले नै दर्ता हुनुभएको छ? <a href="{{ url_for('login', role='driver') }}">लगइन गर्नुहोस्</a></div>
+{% endblock %}

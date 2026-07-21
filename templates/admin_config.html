@@ -1,0 +1,20 @@
+{% extends 'layout_app.html' %}
+{% block title %}प्रणाली कन्फिगरेसन{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>प्रणाली कन्फिगरेसन</h2><p>पूर्वनिर्धारित मूल्य संरचना र जियोफेन्सिङ नियमहरू।</p></div></div>
+
+<div class="card" style="max-width:460px;">
+  <form method="post" action="{{ url_for('admin_config') }}">
+    <div class="field"><label>पूर्वनिर्धारित मूल्य/घण्टा (रू)</label><input type="number" step="5" name="defaultPrice" value="{{ cfg.default_price|int }}"></div>
+    <div class="field"><label>जियोफेन्सिङ त्रिज्या (मिटर)</label><input type="number" name="geofenceRadius" value="{{ cfg.geofence_radius }}"></div>
+    <div class="field"><label>मुद्रा</label>
+      <select name="currency">
+        {% for cur in ['NPR','USD','INR'] %}
+          <option {{ 'selected' if cfg.currency==cur else '' }}>{{ cur }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">कन्फिगरेसन सुरक्षित गर्नुहोस्</button>
+  </form>
+</div>
+{% endblock %}

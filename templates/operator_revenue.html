@@ -1,0 +1,24 @@
+{% extends 'layout_app.html' %}
+{% block title %}आम्दानी{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>आम्दानी ट्र्याकिङ</h2><p>{{ current_user.lot_name or 'तपाईंको पार्किंग स्थल' }} बाट भएको आम्दानी।</p></div></div>
+
+<div class="grid grid-3" style="margin-bottom:22px;">
+  <div class="card stat-card"><div class="lbl">कुल आम्दानी</div><div class="val">रू {{ '%.0f'|format(total) }}</div><div class="sub">अहिलेसम्म, यो पार्किंग स्थलको</div></div>
+  <div class="card stat-card"><div class="lbl">सम्पन्न भुक्तानी</div><div class="val">{{ payments|length }}</div><div class="sub">कारोबार संख्या</div></div>
+  <div class="card stat-card"><div class="lbl">प्रति आरक्षण औसत</div><div class="val">रू {{ '%.0f'|format(total/payments|length) if payments|length else '0' }}</div><div class="sub">प्रति सम्पन्न बुकिङ</div></div>
+</div>
+
+<div class="card">
+  <div class="eyebrow" style="margin-bottom:6px;">सिटअनुसार आम्दानी</div>
+  {% if by_spot|length == 0 %}
+    <div class="empty"><div class="big">📈</div>अहिलेसम्म कुनै भुक्तानी सम्पन्न भएको छैन।</div>
+  {% else %}
+  <div class="bar-chart">
+    {% for code, amt in by_spot.items() %}
+      <div class="col"><div class="bar" style="height:{{ [6, (amt/max_amt)*120]|max }}px;" title="रू {{ '%.0f'|format(amt) }}"></div><div class="lb">{{ code }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

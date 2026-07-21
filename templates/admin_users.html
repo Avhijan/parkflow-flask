@@ -1,0 +1,33 @@
+{% extends 'layout_app.html' %}
+{% block title %}प्रयोगकर्ता व्यवस्थापन{% endblock %}
+{% block content %}
+<div class="topline">
+  <div><h2>प्रयोगकर्ता व्यवस्थापन</h2><p>सबै भूमिकाका खाता थप्नुहोस्, परिमार्जन गर्नुहोस् वा निष्क्रिय गर्नुहोस्।</p></div>
+  <a class="btn btn-primary" style="width:auto;" href="{{ url_for('admin_add_user') }}">+ प्रयोगकर्ता थप्नुहोस्</a>
+</div>
+
+<div class="tbl-wrap card">
+  <table>
+    <tr><th>नाम</th><th>इमेल</th><th>भूमिका</th><th>स्थिति</th><th></th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td class="mono">{{ u.email }}</td>
+      <td><span class="pill pill-gray">{{ role_label.get(u.role, u.role) }}</span></td>
+      <td>
+        {% if u.active %}
+          <span class="pill pill-green"><span class="dot"></span>सक्रिय</span>
+        {% else %}
+          <span class="pill pill-red"><span class="dot"></span>निष्क्रिय</span>
+        {% endif %}
+      </td>
+      <td style="text-align:right;">
+        <form class="inline" method="post" action="{{ url_for('admin_toggle_user', user_id=u.id) }}">
+          <button class="btn btn-sm {{ 'btn-danger' if u.active else 'btn-green' }}" type="submit">{{ 'निष्क्रिय गर्नुहोस्' if u.active else 'सक्रिय गर्नुहोस्' }}</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

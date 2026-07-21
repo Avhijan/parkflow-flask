@@ -1,0 +1,47 @@
+{% extends 'layout_app.html' %}
+{% block title %}भुक्तानी{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>भुक्तानी</h2><p>स्वीकृत आरक्षणहरूको भुक्तानी गर्नुहोस् र रसिद हेर्नुहोस्।</p></div></div>
+
+{% if target %}
+<div class="card" style="max-width:420px;margin-bottom:26px;">
+  <div class="eyebrow">आरक्षणको भुक्तानी</div>
+  <h3 style="font-size:20px;margin:4px 0 14px;">{{ target.spot.code }} · रू {{ '%.0f'|format(target.total) }}</h3>
+  <form method="post" action="{{ url_for('driver_payments', res_id=target.id) }}">
+    <div class="field"><label>भुक्तानी विधि</label>
+      <select name="method">
+        <option>क्रेडिट कार्ड</option><option>डेबिट कार्ड</option><option>ई-सेवा / मोबाइल वालेट</option><option>eSewa</option><option>Khalti</option>
+      </select>
+    </div>
+    <div class="field"><label>कार्ड नम्बर</label><input required placeholder="4242 4242 4242 4242" maxlength="19"></div>
+    <div class="row2">
+      <div class="field"><label>म्याद सकिने मिति</label><input required placeholder="MM/YY"></div>
+      <div class="field"><label>CVC</label><input required placeholder="123"></div>
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:100%;">रू {{ '%.0f'|format(target.total) }} भुक्तानी गर्नुहोस्</button>
+  </form>
+</div>
+{% else %}
+  <div class="empty" style="margin-bottom:26px;"><div class="big">💳</div>अहिले भुक्तानी बाँकी कुनै आरक्षण छैन।</div>
+{% endif %}
+
+<h3 style="font-size:16px;margin-bottom:10px;">भुक्तानी इतिहास</h3>
+{% if history|length == 0 %}
+  <div class="empty"><div class="big">🧾</div>अहिलेसम्म कुनै भुक्तानी भएको छैन।</div>
+{% else %}
+<div class="tbl-wrap card">
+  <table>
+    <tr><th>रसिद</th><th>सिट</th><th>विधि</th><th>रकम</th><th>भुक्तानी मिति</th></tr>
+    {% for p in history %}
+    <tr>
+      <td class="mono">#{{ p.id }}</td>
+      <td>{{ p.reservation.spot.code }}</td>
+      <td>{{ p.method }}</td>
+      <td class="mono">रू {{ '%.0f'|format(p.amount) }}</td>
+      <td>{{ p.paid_at.strftime('%b %d, %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

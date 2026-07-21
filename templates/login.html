@@ -1,0 +1,26 @@
+{% extends 'layout_auth.html' %}
+{% block title %}लगइन{% endblock %}
+{% block content %}
+<div class="role-tabs">
+  <a href="{{ url_for('login', role='driver') }}" class="{{ 'active' if role == 'driver' }}">चालक</a>
+  <a href="{{ url_for('login', role='operator') }}" class="{{ 'active' if role == 'operator' }}">सञ्चालक</a>
+  <a href="{{ url_for('login', role='admin') }}" class="{{ 'active' if role == 'admin' }}">प्रशासक</a>
+</div>
+<h2 style="font-size:24px;margin-bottom:4px;">फेरि स्वागत छ</h2>
+<p style="color:var(--text-dim);font-size:13px;margin-bottom:20px;">ParkFlow जारी राख्न लगइन गर्नुहोस्।</p>
+
+<form method="post" action="{{ url_for('login') }}">
+  <input type="hidden" name="role" value="{{ role }}">
+  <div class="field"><label>इमेल</label><input name="email" type="email" required placeholder="tapai@example.com"></div>
+  <div class="field"><label>पासवर्ड</label><input name="password" type="password" required placeholder="••••••••"></div>
+  <button class="btn btn-primary" type="submit">{{ role_label.get(role, role) }} को रूपमा लगइन गर्नुहोस्</button>
+</form>
+
+<div class="switch-line">
+  {% if role == 'driver' %}
+    नयाँ चालक हुनुहुन्छ? <a href="{{ url_for('register') }}">खाता खोल्नुहोस्</a>
+  {% else %}
+    सञ्चालक र प्रशासक खाता प्रशासकद्वारा बनाइन्छ।
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'layout_app.html' %}
+{% block title %}सिट खोज्नुहोस्{% endblock %}
+{% block content %}
+<div class="topline">
+  <div><h2>पार्किंग सिट खोज्नुहोस्</h2><p>स्थान र मूल्यअनुसार खाली सिट फेला पार्नुहोस्।</p></div>
+</div>
+<div class="card" style="margin-bottom:22px;">
+  <form method="get" action="{{ url_for('driver_search') }}" class="toolbar">
+    <div class="field">
+      <label>स्थान (जस्तै)</label>
+      <input name="location" placeholder="जस्तै: ठमेल, पाटन, विमानस्थल" value="{{ location }}">
+    </div>
+    <div class="field small">
+      <label>अधिकतम मूल्य/घण्टा (रू)</label>
+      <input type="number" name="max_price" min="1" step="5" value="{{ max_price|int }}">
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:auto;">खोज्नुहोस्</button>
+    <a class="btn btn-ghost" href="{{ url_for('driver_search') }}">रिसेट</a>
+  </form>
+</div>
+
+{% if spots|length == 0 %}
+  <div class="empty"><div class="big">🅿️</div>पार्किंग सिट फेला परेन — खोजी सर्त फराकिलो बनाई हेर्नुहोस्।</div>
+{% else %}
+<div class="spot-grid">
+  {% for s in spots %}
+  <div class="spot-card">
+    <div class="top">
+      <div><div class="code">{{ s.code }} · {{ s.lot }}</div><div class="lot">{{ s.lot }}</div></div>
+      <span class="pill {{ 'pill-green' if s.status=='available' else 'pill-red' }}"><span class="dot"></span>{{ 'उपलब्ध' if s.status=='available' else ('आरक्षित' if s.status=='reserved' else 'ओगटिएको') }}</span>
+    </div>
+    <div class="loc">📍 {{ s.location }}</div>
+    <div class="price">रू {{ '%.0f'|format(s.price) }}<span>/घण्टा</span></div>
+    <div class="actions">
+      {% if s.status == 'available' %}
+        <a class="btn btn-sm btn-primary" style="flex:1;" href="{{ url_for('driver_reserve', spot_id=s.id) }}">बुक गर्नुहोस्</a>
+      {% else %}
+        <button class="btn btn-sm btn-primary" style="flex:1;" disabled>बुक गर्नुहोस्</button>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

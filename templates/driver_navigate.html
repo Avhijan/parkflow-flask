@@ -1,0 +1,29 @@
+{% extends 'layout_app.html' %}
+{% block title %}दिशा निर्देशन{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>दिशा निर्देशन</h2><p>तपाईंको आरक्षित पार्किंग सिटसम्मको बाटो।</p></div></div>
+
+{% if not active %}
+  <div class="empty"><div class="big">🧭</div>दिशा निर्देशनका लागि कुनै स्वीकृत आरक्षण छैन।</div>
+{% else %}
+<div class="card" style="max-width:560px;">
+  <div class="eyebrow">गन्तव्य</div>
+  <h3 style="font-size:22px;margin:4px 0 2px;">{{ active.spot.code }} — {{ active.spot.lot }}</h3>
+  <div style="color:var(--text-dim);font-size:13px;margin-bottom:10px;">{{ active.spot.location }}</div>
+  <div class="route-box">
+    <div class="route-pt"><div class="ic" style="background:var(--blue);"></div><div class="mono" style="font-size:11px;">तपाईं</div></div>
+    <div class="route-line"></div>
+    <div class="route-pt"><div class="ic" style="background:var(--yellow);"></div><div class="mono" style="font-size:11px;">{{ active.spot.code }}</div></div>
+  </div>
+  <div class="grid grid-2">
+    <div class="stat-card card"><div class="lbl">दूरी</div><div class="val">{{ distance_km }} कि.मि.</div></div>
+    <div class="stat-card card"><div class="lbl">पुग्ने अनुमानित समय</div><div class="val">{{ eta }} मिनेट</div></div>
+  </div>
+  <div style="margin-top:16px;font-size:13px;color:var(--text-dim);line-height:1.9;">
+    १. <b style="color:var(--text)">{{ active.spot.location.split(',')[0] }}</b> तर्फ अगाडि बढ्नुहोस्<br>
+    २. <b style="color:var(--text)">{{ active.spot.lot }}</b> को साइन पछ्याउनुहोस्<br>
+    ३. सिट <b style="color:var(--text)">{{ active.spot.code }}</b> मा पुग्नुहोस् — सेन्सरले तपाईंको आगमन पुष्टि गर्नेछ
+  </div>
+</div>
+{% endif %}
+{% endblock %}

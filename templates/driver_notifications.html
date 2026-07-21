@@ -1,0 +1,17 @@
+{% extends 'layout_app.html' %}
+{% block title %}सूचनाहरू{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>सूचनाहरू</h2><p>बुकिङ पुष्टिकरण, सम्झना र अद्यावधिकहरू।</p></div></div>
+<div class="card" style="padding:0;">
+  {% if items|length == 0 %}
+    <div class="empty"><div class="big">🔔</div>तपाईं सबै कुरामा अद्यावधिक हुनुहुन्छ।</div>
+  {% else %}
+    {% for n in items %}
+    <div class="notif-item">
+      <div class="notif-ico" style="background:{{ 'var(--green-dim)' if n.type=='success' else ('var(--red-dim)' if n.type=='warn' else 'var(--surface-3)') }};color:{{ '#7fe2c4' if n.type=='success' else ('#ff9376' if n.type=='warn' else 'var(--yellow)') }};">🔔</div>
+      <div class="txt"><div class="m">{{ n.message }}</div><div class="t">{{ n.created_at.strftime('%b %d, %H:%M') }}</div></div>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}ParkFlow{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <div class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div class="brand-name">ParkFlow</div></div>
+    <div class="nav-label">{{ role_label.get(current_user.role, current_user.role) }}</div>
+    <div class="nav-group">
+      {% if current_user.role == 'driver' %}
+        <a class="nav-item {{ 'active' if active_tab=='search' }}" href="{{ url_for('driver_search') }}"><span class="ic">🔍</span><span class="lbl">सिट खोज्नुहोस्</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='reserve' }}" href="{{ url_for('driver_reservations') }}"><span class="ic">📅</span><span class="lbl">मेरो आरक्षण</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='navigate' }}" href="{{ url_for('driver_navigate') }}"><span class="ic">🧭</span><span class="lbl">दिशा निर्देशन</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='payments' }}" href="{{ url_for('driver_payments') }}"><span class="ic">💳</span><span class="lbl">भुक्तानी</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='notifications' }}" href="{{ url_for('driver_notifications') }}">
+          <span class="ic">🔔</span><span class="lbl">सूचनाहरू</span>
+          {% if unread_count > 0 %}<span class="pill pill-yellow" style="margin-left:auto;">{{ unread_count }}</span>{% endif %}
+        </a>
+      {% elif current_user.role == 'operator' %}
+        <a class="nav-item {{ 'active' if active_tab=='spots' }}" href="{{ url_for('operator_spots') }}"><span class="ic">🅿️</span><span class="lbl">सिट व्यवस्थापन</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='reservations' }}" href="{{ url_for('operator_reservations') }}"><span class="ic">📋</span><span class="lbl">आरक्षणहरू</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='revenue' }}" href="{{ url_for('operator_revenue') }}"><span class="ic">📈</span><span class="lbl">आम्दानी</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='reports' }}" href="{{ url_for('operator_reports') }}"><span class="ic">📊</span><span class="lbl">प्रतिवेदन</span></a>
+      {% else %}
+        <a class="nav-item {{ 'active' if active_tab=='users' }}" href="{{ url_for('admin_users') }}"><span class="ic">👥</span><span class="lbl">प्रयोगकर्ता व्यवस्थापन</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='config' }}" href="{{ url_for('admin_config') }}"><span class="ic">⚙️</span><span class="lbl">प्रणाली कन्फिगरेसन</span></a>
+        <a class="nav-item {{ 'active' if active_tab=='access' }}" href="{{ url_for('admin_access') }}"><span class="ic">🛡️</span><span class="lbl">पहुँच नियन्त्रण</span></a>
+      {% endif %}
+    </div>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="avatar">{{ current_user.name[0] }}</div>
+        <div class="who"><div class="n">{{ current_user.name }}</div><div class="r">{{ role_label.get(current_user.role, current_user.role) }}</div></div>
+      </div>
+      <a class="nav-item" href="{{ url_for('logout') }}"><span class="ic">↩️</span><span class="lbl">लगआउट</span></a>
+    </div>
+  </div>
+  <div class="main">
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% include '_flash.html' %}
+</body>
+</html>

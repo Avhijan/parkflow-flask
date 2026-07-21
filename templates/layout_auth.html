@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}ParkFlow{% endblock %} — ParkFlow नेपाल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-hero">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div class="brand-name">ParkFlow नेपाल</div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">स्मार्ट पार्किंग नेटवर्क</div>
+      <h1>खोज्नुहोस्।<br>बुक गर्नुहोस्।<br><span>पार्क गर्नुहोस्।</span></h1>
+      <p>काठमाडौं उपत्यकाभरका चालक, पार्किंग सञ्चालक र स्थानीय प्रशासकका लागि — वास्तविक-समयमा सिट खोजी, आरक्षण, दिशा-निर्देशन र भुक्तानी एउटै प्रणालीमा।</p>
+      <div class="lot-grid">
+        <div class="scan-line"></div>
+        {% for on in [1,1,0,1,1,0,1,0,1,1,1,0] %}
+          <div class="stall {{ 'on' if on else 'off' }}">{{ 'खाली' if on else 'भरिएको' }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div><b>{{ open_count }}</b> सिट अहिले खाली</div>
+      <div><b>{{ total_spots }}</b> कुल सिटहरू</div>
+      <div><b>३</b> जोडिएका पार्किंग स्थलहरू</div>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card">
+      {% block content %}{% endblock %}
+      <div class="hint-box">
+        <b>डेमो खाताहरू</b><br>
+        चालक &nbsp; driver@parkflow.com.np / driver123<br>
+        सञ्चालक &nbsp; operator@parkflow.com.np / operator123<br>
+        प्रशासक &nbsp; admin@parkflow.com.np / admin123
+      </div>
+    </div>
+  </div>
+</div>
+{% include '_flash.html' %}
+</body>
+</html>

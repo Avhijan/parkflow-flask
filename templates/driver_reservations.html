@@ -1,0 +1,43 @@
+{% extends 'layout_app.html' %}
+{% block title %}मेरो आरक्षण{% endblock %}
+{% macro status_pill(status) -%}
+  {% set map = {'pending':'pill-yellow','approved':'pill-green','rejected':'pill-red','cancelled':'pill-gray','completed':'pill-blue'} %}
+  {% set labels = {'pending':'विचाराधीन','approved':'स्वीकृत','rejected':'अस्वीकृत','cancelled':'रद्द','completed':'सम्पन्न'} %}
+  <span class="pill {{ map.get(status,'pill-gray') }}"><span class="dot"></span>{{ labels.get(status, status) }}</span>
+{%- endmacro %}
+{% block content %}
+<div class="topline"><div><h2>मेरो आरक्षण</h2><p>तपाईंको पार्किंग आरक्षणको स्थिति हेर्नुहोस्।</p></div></div>
+
+{% if reservations|length == 0 %}
+  <div class="empty"><div class="big">📭</div>अहिलेसम्म कुनै आरक्षण छैन। सिट बुक गर्न "सिट खोज्नुहोस्" मा जानुहोस्।</div>
+{% else %}
+<div class="tbl-wrap card">
+  <table>
+    <tr><th>सिट</th><th>पार्किंग स्थल</th><th>मिति र समय</th><th>अवधि</th><th>जम्मा</th><th>स्थिति</th><th></th></tr>
+    {% for r in reservations %}
+    <tr>
+      <td class="mono">{{ r.spot.code }}</td>
+      <td>{{ r.spot.lot }}</td>
+      <td>{{ r.date }} · {{ r.time }}</td>
+      <td>{{ r.duration }} घण्टा</td>
+      <td class="mono">रू {{ '%.0f'|format(r.total) }}</td>
+      <td>{{ status_pill(r.status) }}</td>
+      <td style="text-align:right;white-space:nowrap;">
+        {% if r.status == 'approved' and not r.paid %}
+          <a class="btn btn-sm btn-primary" href="{{ url_for('driver_payments', res_id=r.id) }}">भुक्तानी</a>
+        {% endif %}
+        {% if r.status == 'approved' %}
+          <a class="btn btn-sm btn-ghost" href="{{ url_for('driver_navigate', res_id=r.id) }}">दिशा हेर्नुहोस्</a>
+        {% endif %}
+        {% if r.status == 'pending' %}
+          <form class="inline" method="post" action="{{ url_for('driver_cancel', res_id=r.id) }}">
+            <button class="btn btn-sm btn-danger" type="submit">रद्द गर्नुहोस्</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'layout_app.html' %}
+{% block title %}सिट व्यवस्थापन{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>पार्किंग सिट व्यवस्थापन</h2><p>{{ current_user.lot_name or 'तपाईंको पार्किंग स्थल' }} का सिटहरूको उपलब्धता र मूल्य अद्यावधिक गर्नुहोस्।</p></div></div>
+
+<div class="spot-grid">
+  {% for s in spots %}
+  <div class="spot-card">
+    <div class="top">
+      <div><div class="code">{{ s.code }}</div><div class="lot" style="font-size:16px;">{{ s.location }}</div></div>
+      <span class="pill {{ 'pill-green' if s.status=='available' else ('pill-yellow' if s.status=='reserved' else 'pill-red') }}"><span class="dot"></span>{{ 'उपलब्ध' if s.status=='available' else ('आरक्षित' if s.status=='reserved' else 'ओगटिएको') }}</span>
+    </div>
+    <form method="post" action="{{ url_for('operator_price_spot', spot_id=s.id) }}" class="field" style="margin-bottom:10px;">
+      <label>मूल्य/घण्टा (रू)</label>
+      <input type="number" name="price" step="5" min="0" value="{{ s.price|int }}" onchange="this.form.submit()">
+    </form>
+    <div class="actions">
+      <form class="inline" style="flex:1;" method="post" action="{{ url_for('operator_toggle_spot', spot_id=s.id) }}">
+        <button class="btn btn-sm {{ 'btn-danger' if s.status=='available' else 'btn-green' }}" style="width:100%;" {{ 'disabled' if s.status=='reserved' else '' }}>
+          {{ 'ओगटिएको बनाउनुहोस्' if s.status=='available' else 'उपलब्ध बनाउनुहोस्' }}
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

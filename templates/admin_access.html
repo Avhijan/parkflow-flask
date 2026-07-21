@@ -1,0 +1,37 @@
+{% extends 'layout_app.html' %}
+{% block title %}पहुँच नियन्त्रण{% endblock %}
+{% block content %}
+<div class="topline"><div><h2>पहुँच नियन्त्रण</h2><p>भूमिकाहरू तोक्नुहोस् र अनुमतिहरू समीक्षा गर्नुहोस्।</p></div></div>
+
+<div class="tbl-wrap card" style="margin-bottom:22px;">
+  <table>
+    <tr><th>नाम</th><th>इमेल</th><th>तोकिएको भूमिका</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td class="mono">{{ u.email }}</td>
+      <td>
+        <form class="inline" method="post" action="{{ url_for('admin_change_role', user_id=u.id) }}">
+          <select name="role" onchange="this.form.submit()" style="background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 8px;">
+            {% for r in ['driver','operator','admin'] %}
+              <option value="{{ r }}" {{ 'selected' if u.role==r else '' }}>{{ role_label.get(r, r) }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="grid grid-3">
+  {% for role, list in perms.items() %}
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:10px;">{{ role_label.get(role, role)|upper }} का अनुमतिहरू</div>
+    <div class="checklist">
+      {% for p in list %}<div class="ci">✓&nbsp;&nbsp;{{ p }}</div>{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

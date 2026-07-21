@@ -1,0 +1,20 @@
+{% extends 'layout_app.html' %}
+{% block title %}{{ spot.code }} बुक गर्नुहोस्{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('driver_search') }}">← खोजीमा फर्कनुहोस्</a>
+<div class="topline"><div><h2>{{ spot.code }} बुक गर्नुहोस्</h2><p>{{ spot.lot }} · {{ spot.location }} · रू {{ '%.0f'|format(spot.price) }}/घण्टा</p></div></div>
+
+<div class="card" style="max-width:420px;">
+  <form method="post" action="{{ url_for('driver_reserve', spot_id=spot.id) }}">
+    <div class="row2">
+      <div class="field"><label>मिति</label><input type="date" name="date" min="{{ today }}" value="{{ today }}" required></div>
+      <div class="field"><label>समय</label><input type="time" name="time" value="09:00" required></div>
+    </div>
+    <div class="field"><label>अवधि (घण्टा)</label><input type="number" name="duration" min="1" max="24" value="2" required></div>
+    <div style="display:flex;gap:10px;">
+      <a class="btn btn-ghost" style="flex:1;" href="{{ url_for('driver_search') }}">रद्द गर्नुहोस्</a>
+      <button type="submit" class="btn btn-primary" style="flex:1;">आरक्षण पुष्टि गर्नुहोस्</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'layout_app.html' %}
+{% block title %}आरक्षणहरू{% endblock %}
+{% macro status_pill(status) -%}
+  {% set map = {'pending':'pill-yellow','approved':'pill-green','rejected':'pill-red','cancelled':'pill-gray','completed':'pill-blue'} %}
+  {% set labels = {'pending':'विचाराधीन','approved':'स्वीकृत','rejected':'अस्वीकृत','cancelled':'रद्द','completed':'सम्पन्न'} %}
+  <span class="pill {{ map.get(status,'pill-gray') }}"><span class="dot"></span>{{ labels.get(status, status) }}</span>
+{%- endmacro %}
+{% block content %}
+<div class="topline"><div><h2>आरक्षण व्यवस्थापन</h2><p>चालकका आरक्षण स्वीकृत, परिमार्जन वा रद्द गर्नुहोस्।</p></div></div>
+
+{% if reservations|length == 0 %}
+  <div class="empty"><div class="big">📋</div>तपाईंको पार्किंग स्थलमा अहिलेसम्म कुनै आरक्षण छैन।</div>
+{% else %}
+<div class="tbl-wrap card">
+  <table>
+    <tr><th>चालक</th><th>सिट</th><th>मिति र समय</th><th>अवधि</th><th>स्थिति</th><th></th></tr>
+    {% for r in reservations %}
+    <tr>
+      <td>{{ r.driver.name }}</td>
+      <td class="mono">{{ r.spot.code }}</td>
+      <td>
+        <form class="inline" method="post" action="{{ url_for('operator_modify', res_id=r.id) }}">
+          <input type="date" name="date" value="{{ r.date }}" style="background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 7px;font-size:12px;" onchange="this.form.submit()">
+          <input type="time" name="time" value="{{ r.time }}" style="background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 7px;font-size:12px;margin-left:4px;" onchange="this.form.submit()">
+        </form>
+      </td>
+      <td>{{ r.duration }} घण्टा</td>
+      <td>{{ status_pill(r.status) }}</td>
+      <td style="text-align:right;white-space:nowrap;">
+        {% if r.status == 'pending' %}
+          <form class="inline" method="post" action="{{ url_for('operator_approve', res_id=r.id) }}"><button class="btn btn-sm btn-green" type="submit">स्वीकृत गर्नुहोस्</button></form>
+          <form class="inline" method="post" action="{{ url_for('operator_reject', res_id=r.id) }}"><button class="btn btn-sm btn-danger" type="submit">अस्वीकार गर्नुहोस्</button></form>
+        {% endif %}
+        {% if r.status == 'approved' %}
+          <form class="inline" method="post" action="{{ url_for('operator_cancel_res', res_id=r.id) }}"><button class="btn btn-sm btn-danger" type="submit">रद्द गर्नुहोस्</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}
